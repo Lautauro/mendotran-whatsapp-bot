@@ -39,11 +39,20 @@ export interface Service {
     }
 }
 
+export interface Vehicle {
+    [service_id: number]: {
+        name: string;
+        wheelchair_access: boolean;
+        air_conditioning: boolean;
+    }
+}
+
 export interface ArrivalsResponse {
     stop_id: number;
     arrivals: Arrival[];
     references: {
         services: Service;
+        vehicles: Vehicle;
     }
 }
 
