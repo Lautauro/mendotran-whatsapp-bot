@@ -8,7 +8,6 @@ export const wwebClient = new Client({
     authStrategy: new LocalAuth({
         dataPath: `${whatsappSettings.wwebjsCache}/.wwebjs_auth`,
     }),
-    restartOnAuthFail: true,
     puppeteer: {
         executablePath: '/usr/bin/chromium',
         headless: true,
@@ -94,7 +93,7 @@ wwebClient.on('loading_screen', (percent: number) => {
         '                #######################\n' +
         '               ########   ##########\n\n' +
         `                        Version: ${packageInfo.version}\n`+
-        `                  whatsapp-web.js: 1.34.4\n`
+        `                  whatsapp-web.js: 1.34.7\n`
     );
     console.log(` ${loading_bar} [ ${percent} % ]\n`);
 });
