@@ -114,7 +114,7 @@ export function arrivalsToString(arrivalsResponse: ArrivalsResponse, limit: numb
                     text += ' ♿';
                 }
                 if (vehicle.air_conditioning == true) {
-                    text += ' 🌡️';
+                    text += ' ❄️';
                 }
             }
 
