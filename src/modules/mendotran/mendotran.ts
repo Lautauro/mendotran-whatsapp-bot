@@ -107,6 +107,17 @@ export function arrivalsToString(arrivalsResponse: ArrivalsResponse, limit: numb
             // Horarios
             text += `> ${timeToEmoji(arrival.arrivalTime)} ${getTimeString(arrival.arrivalTime, true, true)} hs`;
 
+            // Aire acondicionado, silla de ruedas
+            if (arrivalsResponse.references.vehicles !== undefined && arrival.vehicle_id !== undefined) {
+                const vehicle = arrivalsResponse.references.vehicles[arrival.vehicle_id];
+                if (vehicle.wheelchair_access == true) {
+                    text += ' ♿';
+                }
+                if (vehicle.air_conditioning == true) {
+                    text += ' 🌡️';
+                }
+            }
+
             const minutesLeft = Math.floor((arrival.arrivalTime - Date.now()) / 60000);
             if (minutesLeft > 0) {
                 // Indicar cuantos minutos y/o horas faltan.
@@ -169,7 +180,7 @@ export async function getStopArrivals(stopNumber: string, bus?: string): Promise
         throw new CommandError('No se ha podido cargar la base de datos de Mendotran.');
     }
 
-    if (!stopNumber.match(/^(M|m)+\d+$/i) && isNaN(+stopNumber)) {
+    if (!stopNumber.match(/^(M|m|L|l)+\d+$/i) && isNaN(+stopNumber)) {
         throw new CommandError(
             `"*${stopNumber}*" no es una parada. El formato ha de ser similar al siguiente:\n\n` +
             `\`M1234\` *ó* \`1234\` 🤓`
