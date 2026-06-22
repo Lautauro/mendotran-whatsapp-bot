@@ -1,11 +1,11 @@
 export const whatsappSettings = require('../config/whatsapp.json');
 export const commandsSettings = require('../config/commands.json');
-export const commandsPrefix = commandsSettings.commandPrefix ?? '';
-export const packageInfo = require('../package.json');
+export const logSettings      = require('../config/log.json');
+export const commandsPrefix   = commandsSettings.commandPrefix ?? '';
+export const packageInfo      = require('../package.json');
 export const ACTUAL_BBDD_VERSION: number = 2;
 
 import { botLogError } from './utils/botLog.js'
-
 import { startWhatsAppWebClient } from './modules/whatsapp/client.js'; 
 import fs from 'node:fs';
 

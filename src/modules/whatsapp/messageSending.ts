@@ -65,14 +65,14 @@ export async function readResponse(response: CommandResponse, message: Message):
             }
         }
         
-        botLogOk('OK RESPONSE:', logString);
+        botLogOk('OK RESPONSE,', logString);
     } else {
         await sendReaction(response.data.reaction ?? '😵', message);
         if (response.data.content && typeof response.data.content === 'string') {
             _return = await sendMessage(`⚠️ *Ha ocurrido un error* ⚠️\n\n${response.data.content}`, message.id, msgOptions);
         }
 
-        botLogError('ERROR RESPONSE:', logString);
+        botLogError('ERROR RESPONSE,', logString);
     }
 
     if (_return) { return _return; }

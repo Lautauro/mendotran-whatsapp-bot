@@ -1,7 +1,7 @@
 import { Command, CommandData, CommandResponseOptions, Parameter, ParameterInfo } from "../../ts/interfaces/commands.js";
 import { CommandCallback, ParameterType } from "../../ts/types/commands.js";
 import { Message } from "whatsapp-web.js";
-import { botLog, botLogWarn, botLogError, botLogOk } from "../../utils/botLog.js";
+import { botLogWarn, botLogError, botLogOk, botLogDebug } from "../../utils/botLog.js";
 import { whatsappSettings, commandsPrefix } from "../../index.js";
 import { capitalizedCase } from "../../utils/capitalizedCase.js";
 import { USERS_EXECUTING_COMMANDS, checkUserCoolDown } from "./cooldown.js";
@@ -36,8 +36,7 @@ class CommandsManager {
             if (this.alias.has(command.alias[i])) {
                 collisions++;
                 filterCommandAlias.splice(i, 1);
-                botLogWarn(
-                    `WARNING: "${command.alias[i]}" alias is being used by another command.\n`);
+                botLogWarn(`"${command.alias[i]}" alias is being used by another command.\n`);
             }
         }
 
@@ -353,7 +352,7 @@ function commandLog(commandName: string, commandArgs: any[], message: Message): 
         from = message.rawData.notifyName;
     }
     
-    botLog(from ,`executing command: ${commandName} ${commandArgs.join(" ")}`);
+    botLogDebug(from ,`executing command: ${commandName} ${commandArgs.join(" ")}`);
 }
 
 export function commandExample(command: Command): string | null {

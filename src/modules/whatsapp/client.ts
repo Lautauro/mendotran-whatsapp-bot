@@ -1,6 +1,6 @@
 import { LocalAuth, Client, MessageTypes, Message } from 'whatsapp-web.js';
 import * as qrcode from 'qrcode-terminal';
-import { botLog, botLogError, botLogOk } from '../../utils/botLog.js';
+import { botLog, botLogError, botLogOk, botLogDebug } from '../../utils/botLog.js';
 import { whatsappSettings, commandsSettings, packageInfo } from "../../index.js";
 import { printMessage } from './printMessage.js';
 
@@ -38,10 +38,13 @@ export const wwebClient = new Client({
     },
 });
 
+const wwebPackage = require('whatsapp-web.js/package.json');
+const wwebVersion = wwebPackage.version;
+
 let clientStarted: boolean = false;
+let firstBoot: boolean = true;
 
 wwebClient.on('qr', (qr: string) => {
-    console.clear();
     console.log("███████████████████████████████████████████████████████\n");
     qrcode.generate(qr, { small: true });
     console.log("Escanee el QR para iniciar sesión en WhatsApp Web\n");
@@ -49,7 +52,7 @@ wwebClient.on('qr', (qr: string) => {
 });
 
 wwebClient.on('authenticated', () => {
-    botLog('Autenticado.');
+    botLogDebug('Autenticado.');
 });
 
 wwebClient.on('auth_failure', (msg) => {
@@ -61,41 +64,33 @@ wwebClient.on('disconnected', (reason) => {
 });
 
 wwebClient.on('loading_screen', (percent: number) => {
-    if (clientStarted === true) { return; }
-
-    let loading_bar: string = '';
-    while (loading_bar.length < Math.round(100 * .5)) {
-        if (loading_bar.length < Math.round(percent * .5)) {
-            loading_bar += '█';
-        } else {
-            loading_bar += ':';
-        }
+    if (firstBoot) {
+        console.log('\n' +
+            `                 █  ${packageInfo.name.toUpperCase()}  █\n\n` +
+            '                          ##########\n' +
+            '                      #################\n' +
+            '                    #####            #####\n' +
+            '                  ####                  ####\n' +
+            '                 ###                      ###\n' +
+            '                ###     ####               ###\n' +
+            '               ###     #####                ###\n' +
+            '               ###     #####                ###\n' +
+            '               ###      ###                 ###\n' +
+            '               ###       ####               ###\n' +
+            '               ###         ####   ####      ###\n' +
+            '                ###         ##########     ###\n' +
+            '                 ###            #####     ###\n' +
+            '                 ###                    ####\n' +
+            '                ###                  #####\n' +
+            '                #######################\n' +
+            '               ########   ##########\n\n' +
+            `                        Version: ${packageInfo.version}\n`+
+            `                  whatsapp-web.js: ${wwebVersion}\n`+
+            '                          CARGANDO'
+        );
+        firstBoot = false;
     }
-
-    console.clear();
-    console.log('\n' +
-        `                 █  ${packageInfo.name.toUpperCase()}  █\n\n` +
-        '                          ##########\n' +
-        '                      #################\n' +
-        '                    #####            #####\n' +
-        '                  ####                  ####\n' +
-        '                 ###                      ###\n' +
-        '                ###     ####               ###\n' +
-        '               ###     #####                ###\n' +
-        '               ###     #####                ###\n' +
-        '               ###      ###                 ###\n' +
-        '               ###       ####               ###\n' +
-        '               ###         ####   ####      ###\n' +
-        '                ###         ##########     ###\n' +
-        '                 ###            #####     ###\n' +
-        '                 ###                    ####\n' +
-        '                ###                  #####\n' +
-        '                #######################\n' +
-        '               ########   ##########\n\n' +
-        `                        Version: ${packageInfo.version}\n`+
-        `                  whatsapp-web.js: 1.34.7\n`
-    );
-    console.log(` ${loading_bar} [ ${percent} % ]\n`);
+    botLogDebug(`Cargando ${percent}%`);
 });
 
 wwebClient.on('ready', () => {
@@ -103,7 +98,6 @@ wwebClient.on('ready', () => {
         clientStarted = true;
     } else { return; }
 
-    console.clear();
     botLog('El cliente ha iniciado.');
 
     const startTime = Date.now();
