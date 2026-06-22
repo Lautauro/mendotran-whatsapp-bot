@@ -35,6 +35,15 @@ export const EMOJI_TIME: readonly string[][] = [
  * @returns {BusColor}
  */
 export function getBusColor(linea: string): BusColor {
+    // Obtener la parte numérica de la linea. Esto es útil para la lineas que
+    // continen un caracter como por ejemplo 769F.
+    const lineaMatch = linea.match(/\d+/) ?? "";
+    if (Array.isArray(lineaMatch)) {
+        linea = lineaMatch[0];
+    } else {
+        return BUS_COLOR_LIST[0];
+    }
+
     if (+linea >= 100 && +linea < 1000) {
         if (linea == '100' || linea == '101') {
             return METRO_EMOJI;

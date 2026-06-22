@@ -226,15 +226,11 @@ export async function getStopArrivals(stopNumber: string, bus?: string): Promise
                 arrivalsResponse.arrivals = arrivalsResponse.arrivals.filter((busInfo) => {
                     return busInfo.service_id === Number(serviceID);
                 });
-
-                if (arrivalsResponse.arrivals.length === 0) {
-                    return `🚎 Sin arribos para el micro *${bus}* en la parada *${stopNumber}* 🏃‍♀️`;
-                }
             }
 
             // Si por algún motivo el filtro falla, tirar error.
             if (filtroExitoso === false) {
-                throw new CommandError(`Ocurrió un error al intentar filtrar los micros de la parada. Si el problema persiste, pruebe con el comando:\n\n\`Parada ${stopNumber}\``);
+                return `🚎 Sin arribos para el micro *${bus}* en la parada *${stopNumber}* 🏃‍♀️`;
             }
         }
 
