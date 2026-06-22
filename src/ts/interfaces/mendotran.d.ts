@@ -1,5 +1,7 @@
 import { MetroDirection, BusColor } from "../types/mendotran.d.ts";
 
+export interface DatabaseVersion { VERSION: number; }
+
 export interface StopData {
     stop_id: number;
     location: string;

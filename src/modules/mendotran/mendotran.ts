@@ -1,7 +1,7 @@
-import { Arrival, ArrivalsResponse, MetroStopInfo, MendotranBusesData, MendotranStopsData } from '../../ts/interfaces/mendotran.d.js';
+import { DatabaseVersion, Arrival, ArrivalsResponse, MetroStopInfo, MendotranBusesData, MendotranStopsData } from '../../ts/interfaces/mendotran.d.js';
 import { fetchStopArrivals } from './fetchMendotran.js';
 import { getTimeString } from '../../utils/getTimeString.js';
-import { botLog, botLogError } from '../../utils/botLog.js';
+import { botLog, botLogError, botLogDebug } from '../../utils/botLog.js';
 import { MetroData } from '../../ts/types/mendotran.js';
 import { CommandError } from '../commands/commands.js';
 import { timeToEmoji } from './emojis.js';
@@ -11,7 +11,7 @@ import { ACTUAL_BBDD_VERSION } from '../../index.js';
 const MENDOTRAN_BUSES_DATABASE: MendotranBusesData = require(`../../../json/mendotran-buses.json`);
 const MENDOTRAN_STOPS_DATABASE: MendotranStopsData = require(`../../../json/mendotran-stops.json`);
 const MENDOTRAN_METRO_DATABASE: MetroData = require(`../../../json/metrotranvia.json`);
-const CURRENT_BBDD_VERSION: any = require('../../../json/.bbdd-version.json');
+const CURRENT_BBDD_VERSION: DatabaseVersion = require('../../../json/.bbdd-version.json');
 
 // Verificar que la versión de la base de datos sea la esperada
 if (CURRENT_BBDD_VERSION == undefined || CURRENT_BBDD_VERSION.VERSION == undefined) {
@@ -21,9 +21,9 @@ if (CURRENT_BBDD_VERSION == undefined || CURRENT_BBDD_VERSION.VERSION == undefin
     process.exit();
 } else if (CURRENT_BBDD_VERSION.VERSION != ACTUAL_BBDD_VERSION) {
     botLogError(`Su versión de la base de datos no es compatible, `
-	+ `ejecute "npm run refresh" para regenerar la base de datos.\n`
-	+ `Versión esperada: ${ACTUAL_BBDD_VERSION}.\n`
-	+ `Versión actual: ${CURRENT_BBDD_VERSION.VERSION}.\n\n`
+    + `ejecute "npm run refresh" para regenerar la base de datos.\n`
+    + `Versión esperada: ${ACTUAL_BBDD_VERSION}.\n`
+    + `Versión actual: ${CURRENT_BBDD_VERSION.VERSION}.\n\n`
     + "Cerrando programa...");
     process.exit();
 }
@@ -38,7 +38,6 @@ function sortByArrivalTime(arrivals: Arrival[]): Arrival[] {
         arrivals[0].arrivalTime = arrivals[0].predicted ? arrivals[0].predicted : arrivals[0].scheduled;
     } else {
         arrivals.sort((a: Arrival, b: Arrival) => {
-
             // Esto agrega la variable "arrivalTime".
             if (!a.arrivalTime) {
                 a.arrivalTime = a.predicted ? a.predicted : a.scheduled;
@@ -76,23 +75,21 @@ export function arrivalsToString(arrivalsResponse: ArrivalsResponse, limit: numb
 
             // De acá sacamos información como el letrero del micro.
             const referencia = arrivalsResponse.references.services[arrival.service_id];
+            const busData = MENDOTRAN_BUSES_DATABASE[`${referencia.code}`];
 
-            if (referencia == undefined) {
+            if (referencia == undefined || !busData) {
                 botLogError("No se pudo encontrar información sobre el colectivo.")
                 continue;
             }
             // Si el micro actual es el mismo que el anterior, se evitará imprimir el letrero nuevamente.
             if (arrival.service_id != lastServiceID) {
                 // Letrero
-                let color = MENDOTRAN_BUSES_DATABASE[`${referencia.code}`].color;
+                let color = busData.color;
                 let letrero = referencia.name;
                 letrero = letrero.trim()
                                 .replaceAll(/\s\s+/g, ' ')                // Borrar doble espacios.
                                 .replaceAll(/(\s|\b)(-|–)(\s|\b)/g, ', ') // Remplazar guiones por comas.
                                 .toUpperCase();
-
-                // Eliminar caracteres extraños al final de un letrero
-                letrero = letrero.replace(/\W+$/, '')
 
                 if (text.length > 0) text += '\n\n';
 
@@ -186,7 +183,7 @@ export async function getStopArrivals(stopNumber: string, bus?: string): Promise
     }
     
     stopNumber = stopNumber.toUpperCase();
-    botLog(`Buscando parada "${stopNumber}".`);
+    botLogDebug(`Buscando parada "${stopNumber}".`);
     if (!MENDOTRAN_STOPS_DATABASE[stopNumber]) {
         if (MENDOTRAN_STOPS_DATABASE["M" + stopNumber]) {
             stopNumber = "M" + stopNumber;
@@ -198,7 +195,7 @@ export async function getStopArrivals(stopNumber: string, bus?: string): Promise
     }
     
     if (bus) {
-        botLog(`Buscando línea ${bus} en la parada "${stopNumber}".`);
+        botLogDebug(`Buscando línea ${bus} en la parada "${stopNumber}".`);
         if (!MENDOTRAN_STOPS_DATABASE[stopNumber].bus_list.includes(bus)) {
             throw new CommandError(`El micro *${bus}* no pasa por la parada *${stopNumber}*.`);
         }
@@ -233,8 +230,13 @@ export async function getStopArrivals(stopNumber: string, bus?: string): Promise
         }
 
         // String
+        const arrivalsStr = arrivalsToString(arrivalsResponse, bus ? 5 : 10);
+        if (arrivalsStr.length <= 0) {
+            throw new CommandError('No se pudo procesar la lista de arribos.');
+        }
+
         let text = `🚦 *Parada ${stopNumber}${bus ? ' - Línea ' + bus : ''}* 🚦\n\n`
-                    + arrivalsToString(arrivalsResponse, bus ? 5 : 10)
+                    + arrivalsStr
                     + `\n\n📍 *${MENDOTRAN_STOPS_DATABASE[stopNumber].location}* 📍`;
 
         return text;
