@@ -78,7 +78,7 @@ export const COMMAND_ERROR_MESSAGES = Object.freeze({
     },
     MISSING_QUOTE: 'Este comando necesita citar un mensaje para ser ejecutado.',
     INVALID_ARGUMENT: (commandObj: Command, arg: any, param: Parameter) => {
-        let tipo: string = param.type[0];
+        let tipo: string = param.type;
         switch (tipo) {
             case 'number':
                 tipo = 'número';
