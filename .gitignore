@@ -4,4 +4,5 @@
 /build
 TODO.md
 package-lock.json
-/json/mendotran-data.json.old
+pnpm-*.yaml
+/json/*.old
