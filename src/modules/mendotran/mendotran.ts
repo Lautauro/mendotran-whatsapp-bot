@@ -91,10 +91,8 @@ export function arrivalsToString(arrivalsResponse: ArrivalsResponse, limit: numb
                                 .replaceAll(/(\s|\b)(-|–)(\s|\b)/g, ', ') // Remplazar guiones por comas.
                                 .toUpperCase();
 
-                // TODO: Revisar. No sé qué hace esto.
-                if (letrero.charAt(letrero.length).match(/\W/i)) {
-                    letrero = letrero.slice(0, letrero.length);
-                }
+                // Eliminar caracteres extraños al final de un letrero
+                letrero = letrero.replace(/\W+$/, '')
 
                 if (text.length > 0) text += '\n\n';
 
