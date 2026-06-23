@@ -1,9 +1,12 @@
 import fs from 'node:fs';
 import { botLog, botLogError, botLogOk } from '../../utils/botLog.js';
-import { getBusColor } from './emojis';
+import { BusColor } from "../../ts/types/mendotran";
+import { hexToEmoji } from './emojis';
 import { fetchAllStopsInfo, fetchAllBusesInfo, fetchBusInfo } from './fetchMendotran.js';
 import { StopData, MendotranBusesData, MendotranStopsData } from '../../ts/interfaces/mendotran.js';
 import { ACTUAL_BBDD_VERSION } from '../../index.js';
+
+const METRO_EMOJI: BusColor = '🚉';
 
 export async function getMendotranDatabase(): Promise<void> {
     botLog('Generando la base de datos de Mendotran.');
@@ -60,12 +63,20 @@ export async function getMendotranDatabase(): Promise<void> {
                     botLog(`El micro "${busInfo.code}" está repetido, se ignorará.`);
                     continue;
                 }
+                let busEmoji: BusColor = '🔲';
+
+                // Distinguir entre un metrotranvía y un bus común.
+                if (busInfo.mode == "tram") {
+                    busEmoji = METRO_EMOJI;
+                } else if (busInfo.color) {
+                    busEmoji = hexToEmoji(busInfo.color);
+                }
 
                 busesList[`${busInfo.code}`] = {
                     // "group_id": busInfo.group_id,
                     "service_id": busInfo.service_id,
                     // "name": busInfo.name,
-                    "color": getBusColor(busInfo.code),
+                    "color": busEmoji,
                 };
             } else {
                 botLogError("Se intentó obtener los datos de un colectivo pero se recibieron valores inesperados. Quizá la estructura de la base de datos de Mendotran haya sido actualizada.", busInfo);

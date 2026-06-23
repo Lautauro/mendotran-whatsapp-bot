@@ -1,17 +1,14 @@
 import { BusColor } from "../../ts/types/mendotran";
-export const METRO_EMOJI: BusColor = '🚉';
 
-export const BUS_COLOR_LIST: readonly BusColor[] = [
-    '🔲', // Sin color definido
-    '🟥', // 100
-    '⬜', // 200
-    '🟩', // 300
-    '🟨', // 400
-    '🟧', // 500
-    '🟦', // 600
-    '🟦', // 700
-    '🟪', // 800
-    '🟫', // 900
+export const BUS_COLOR_LIST: Array<{ emoji: BusColor; r: number; g: number; b: number }> = [
+    { emoji: '⬜', r: 255, g: 255, b: 255 },
+    { emoji: '🟩', r: 61,  g: 149, b: 37  },
+    { emoji: '🟫', r: 139, g: 69,  b: 19  },
+    { emoji: '🟨', r: 255, g: 255, b: 0   },
+    { emoji: '🟧', r: 255, g: 165, b: 0   },
+    { emoji: '🟥', r: 255, g: 0,   b: 0   },
+    { emoji: '🟪', r: 128, g: 0,   b: 128 },
+    { emoji: '🟦', r: 0,   g: 0,   b: 255 }
 ];
 
 export const EMOJI_TIME: readonly string[][] = [
@@ -30,29 +27,36 @@ export const EMOJI_TIME: readonly string[][] = [
 ];
 
 /**
- * Devuelve el color en emoji de la linea de colectivo.
- * @param {string} linea - Línea de colectivo
+ * Devuelve el color en emoji de un color en HEX.
+ * @param {string} hex - Código del color en HEX.
  * @returns {BusColor}
  */
-export function getBusColor(linea: string): BusColor {
-    // Obtener la parte numérica de la linea. Esto es útil para la lineas que
-    // continen un caracter como por ejemplo 769F.
-    const lineaMatch = linea.match(/\d+/) ?? "";
-    if (Array.isArray(lineaMatch)) {
-        linea = lineaMatch[0];
-    } else {
-        return BUS_COLOR_LIST[0];
+export function hexToEmoji(hex: string): BusColor {
+    if (hex.length < 6) {
+        return '🔲';
     }
 
-    if (+linea >= 100 && +linea < 1000) {
-        if (linea == '100' || linea == '101') {
-            return METRO_EMOJI;
-        } else {
-            return BUS_COLOR_LIST[+String(+linea).charAt(0)];
+    const r = parseInt(hex.slice(0,2), 16);
+    const g = parseInt(hex.slice(2,4), 16);
+    const b = parseInt(hex.slice(4,6), 16);
+
+    let minDistance = Infinity;
+    let closest = BUS_COLOR_LIST[0];
+    for (const e of BUS_COLOR_LIST) {
+        const distance = sumarCuadrados(r - e.r, g - e.g, b - e.b);
+        if (distance < minDistance) {
+            minDistance = distance;
+            closest = e;
         }
-    } else {
-        return BUS_COLOR_LIST[0];
     }
+    return closest.emoji;
+}
+
+/**
+ * Sumar el cuadrado de cada número de un arreglo de números.
+ */
+function sumarCuadrados(...nums: number[]): number {
+    return nums.reduce((accumulator, value) =>  (value*value) + accumulator, 0 )
 }
 
 /**
