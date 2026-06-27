@@ -4,5 +4,5 @@ services:
     restart: always
     image: mendotran-whatsapp-bot:latest
     volumes:
-      - /home/server/mendobot/cache:/app/cache
-      - /home/server/mendobot/config:/app/config
+      - /home/mendobot/cache:/app/cache
+      - /home/mendobot/config:/app/config

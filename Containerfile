@@ -1,29 +1,30 @@
-FROM alpine:latest
-WORKDIR /app
+FROM alpine:3.24.1
 
 # Instalar dependencias y configurar la zona horaria
-RUN apk upgrade -U
-RUN apk add --no-cache npm chromium tzdata
-RUN cp /usr/share/zoneinfo/America/Argentina/Mendoza /etc/localtime
-RUN apk del tzdata
-
 ENV TZ=America/Argentina/Mendoza
+RUN apk upgrade -U
+RUN apk add --no-cache npm chromium #tzdata
+#RUN cp /usr/share/zoneinfo/America/Argentina/Mendoza /etc/localtime
 
-# Instalar paquetes npm
+# Configurar usuario no root
+RUN addgroup -g 1001 -S bot && \
+    adduser -S bot -u 1001 -G bot
+
+WORKDIR /app
+
+# Copiar código, configuración, base de datos y demás en la imagen
 COPY package.json ./
-RUN npm i --omit=dev 
-
-# Copiar el resto del código y compilarlo
-COPY cache/ ./cache/
 COPY config/ ./config/
 COPY json/ ./json/
 COPY src/ ./src/
 COPY LICENCE ./
 COPY tsconfig.json ./
+RUN mkdir cache
+
+RUN npm install 
 RUN npm run build
 
-# Configurar volumenes
-VOLUME ["/app/cache", "/app/config"]
+RUN chown -R bot:bot /app
 
-CMD echo -e "[$(date +"\e[1;32m%Y-%m-%d %H:%M:%S\e[0m")]: INICIANDO BOT"
-CMD npm start
+VOLUME ["/app/cache", "/app/config"]
+CMD ["npm", "start"]
