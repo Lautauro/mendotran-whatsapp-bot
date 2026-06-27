@@ -45,10 +45,9 @@ let clientStarted: boolean = false;
 let firstBoot: boolean = true;
 
 wwebClient.on('qr', (qr: string) => {
-    console.log("███████████████████████████████████████████████████████\n");
+    console.log("███████████████████████████████████████████████████████████\n");
     qrcode.generate(qr, { small: true });
     console.log("Escanee el QR para iniciar sesión en WhatsApp Web\n");
-    console.log("███████████████████████████████████████████████████████\n");
 });
 
 wwebClient.on('authenticated', () => {
@@ -65,7 +64,7 @@ wwebClient.on('disconnected', (reason) => {
 
 wwebClient.on('loading_screen', (percent: number) => {
     if (firstBoot) {
-        console.log('\n' +
+        console.log(
             `                 █  ${packageInfo.name.toUpperCase()}  █\n\n` +
             '                          ##########\n' +
             '                      #################\n' +
