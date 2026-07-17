@@ -1,5 +1,4 @@
 import { MessageTypes, Message } from 'whatsapp-web.js';
-import { getTimeString } from '../../utils/getTimeString.js';
 import { botLogNeutral } from '../../utils/botLog';
 import { whatsappSettings } from "../../index.js";
 

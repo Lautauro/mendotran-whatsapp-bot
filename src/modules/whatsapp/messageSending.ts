@@ -1,7 +1,7 @@
 import { CommandResponse } from "../../ts/interfaces/commands.js";
 import { CommandResponseCode, CommandResponseType } from "../../ts/enums/commands.js";
 import { Message, MessageContent, MessageId, MessageSendOptions } from "whatsapp-web.js";
-import { botLog, botLogError, botLogOk } from '../../utils/botLog';
+import { botLogError, botLogOk } from '../../utils/botLog';
 import { commandsSettings } from "../../index.js";
 import { wwebClient } from "./client.js";
 import { whatsappSettings } from "../../index.js";

@@ -1,5 +1,5 @@
 import { createCommand } from "./commands.js";
-import { sendResponse, sendErrorResponse } from "./sendResponses.js";
+import { sendResponse } from "./sendResponses.js";
 import { getMetroArrivals, getStopArrivals } from "../mendotran/mendotran.js";
 
 /**
@@ -12,7 +12,7 @@ createCommand(['ping'], {
         description: 'Ping-pong! 🏓',
     }
     })
-    .setCallback(async (args, message) => {
+    .setCallback(async (_, message) => {
         await sendResponse('Pong!', message, {
             reaction: '🏓',
         });
@@ -25,7 +25,7 @@ createCommand(['pong'], {
         description: 'Ping-pong! 🏓',
     }
     })
-    .setCallback(async (args, message) => {
+    .setCallback(async (_, message) => {
         await sendResponse('Ping!', message, {
             reaction: '🏓',
         });

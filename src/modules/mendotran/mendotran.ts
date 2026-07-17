@@ -1,7 +1,7 @@
 import { DatabaseVersion, Arrival, ArrivalsResponse, MetroStopInfo, MendotranBusesData, MendotranStopsData } from '../../ts/interfaces/mendotran.d.js';
 import { fetchStopArrivals } from './fetchMendotran.js';
 import { getTimeString } from '../../utils/getTimeString.js';
-import { botLog, botLogError, botLogDebug } from '../../utils/botLog.js';
+import { botLogError, botLogDebug } from '../../utils/botLog.js';
 import { MetroData } from '../../ts/types/mendotran.js';
 import { CommandError } from '../commands/commands.js';
 import { timeToEmoji } from './emojis.js';

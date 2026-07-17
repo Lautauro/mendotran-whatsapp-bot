@@ -1,4 +1,4 @@
-import { MetroDirection, BusColor } from "../types/mendotran.d.ts";
+import { MetroDirection, BusColor } from "../types/mendotran";
 
 export interface DatabaseVersion { VERSION: number; }
 

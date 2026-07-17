@@ -1,26 +1,22 @@
 {
   "compilerOptions": {
-    /* Language and Environment */
-    "target": "ES2022",
-    
-    /* Modules */
-    "module": "commonjs",                     /* Specify what module code is generated. */
-    "rootDir": "./src",                       /* Allow multiple folders to be treated as one when resolving modules. */
-    "resolveJsonModule": true,                /* Enable importing .json files. */
+    "alwaysStrict": true,
+    "forceConsistentCasingInFileNames": true,
+    "lib": ["ES2025"],
+    "module": "Node16",
+    "moduleResolution": "node16",
+    "noImplicitAny": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "outDir": "./build",
-    "removeComments": true,                   /* Disable emitting comments. */
-    "esModuleInterop": true,                  /* Emit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility. */
-    "forceConsistentCasingInFileNames": true, /* Ensure that casing is correct in imports. */
-    
-    /* Type Checking */
-    "strict": true,                           /* Enable all strict type-checking options. */
-    "noImplicitAny": true,                    /* Enable error reporting for expressions and declarations with an implied 'any' type. */
-    "strictNullChecks": true,                 /* When type checking, take into account 'null' and 'undefined'. */
-    "strictFunctionTypes": true,              /* When assigning functions, check to ensure parameters and the return values are subtype-compatible. */
-    "alwaysStrict": true,                     /* Ensure 'use strict' is always emitted. */
-
-    /* Completeness */
-    "skipLibCheck": true                      /* Skip type checking all .d.ts files. */
+    "removeComments": true,
+    "resolveJsonModule": true,
+    "rootDir": "./src",
+    "skipLibCheck": true,
+    "strict": true,
+    "strictFunctionTypes": true,
+    "strictNullChecks": true,
+    "target": "ES2025"
   },
   "include": ["src"],
   "exclude": ["node_modules"]
