@@ -106,7 +106,20 @@ Clonar repositorio **GitHub**:
 git clone https://github.com/Lautauro/mendotran-whatsapp-bot.git
 ```
 
-### 3. Instalar paquetes NPM
+### 3. Instalar dependencias de Node.js
+
+Como el programa no usa el navegador Chromium que viene incluído en la librería
+Puppeteer es recomendable evitar que se descargue en primer lugar exportando la
+siguiente variable de entorno.
+
+```shell
+export PUPPETEER_SKIP_DOWNLOAD=1
+```
+
+En caso de usar OpenBSD es muy importante exportar esta variable ya que sino
+las dependencias fallarán en instalarse.
+
+Luego, podemos proceder con la instalación de dependencias.
 
 ```shell
 cd mendotran-whatsapp-bot
