@@ -4,12 +4,27 @@ import { botLog, botLogError, botLogOk, botLogDebug } from '../../utils/botLog.j
 import { whatsappSettings, commandsSettings, packageInfo } from "../../index.js";
 import { printMessage } from './printMessage.js';
 
+const CHROMIUM_PATH =  process.env.CHROMIUM_PATH ?? (() => {
+// Las plataformas darwin (macOS) y win32 (Windows) no han sido probadas. Es
+// posible que no funcionen o su funcionamiento sea inestable.
+        switch (process.platform) {
+            case 'openbsd':
+            return '/usr/local/chrome/chrome';
+            case 'darwin':
+            return '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+            case 'win32':
+            return 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+            default:
+            return '/usr/bin/chromium';
+        }
+    })();
+
 export const wwebClient = new Client({
     authStrategy: new LocalAuth({
         dataPath: `${whatsappSettings.wwebjsCache}/.wwebjs_auth`,
     }),
     puppeteer: {
-        executablePath: '/usr/bin/chromium',
+        executablePath: CHROMIUM_PATH,
         headless: true,
         timeout: 120000,
         args: [
