@@ -11,6 +11,7 @@ export const wwebClient = new Client({
     puppeteer: {
         executablePath: '/usr/bin/chromium',
         headless: true,
+        timeout: 120000,
         args: [
             '--disable-accelerated-2d-canvas',
             '--disable-background-networking',
