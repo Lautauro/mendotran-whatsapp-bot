@@ -72,40 +72,62 @@ En el caso que la parada no posea cartel, o el mismo esté vandalizado, el bot p
 
 ## Instalación
 
+> [!NOTE]
+> Este bot ha sido probado en sistemas **Linux** y **OpenBSD**. Puede que
+> necesite ajustes para funcionar en Windows o macOS.
+
 ### 1. Instalar dependencias
 
-Instale los siguientes paquetes utilizando un gestor de paquetes en Linux o bien manualmente en Windows.
+Instale los siguientes paquetes.
 
-```bash
-npm chromium git
+```
+git npm chromium
 ```
 
-> [!WARNING]
-> En **Windows** es probable que tenga que cambiar la línea **"/usr/bin/chromium"**
-> en **/src/modules/whatsapp/client.ts** por la ruta de chromium en su sistema.
+#### En Debian/Ubuntu
+> Este programa ha sido probado en los sistemas Linux y OpenBSD. Es posible que
+> requiera alguna modificación para correr en Windows o macOS.
+
+```shell
+sudo apt update
+sudo apt install git npm chromium
+```
+
+#### En OpenBSD
+
+```shell
+doas pkg_add git node chromium
+```
 
 ### 2. Clonar el repositorio
 
-```bash
+```shell
 git clone https://github.com/Lautauro/mendotran-whatsapp-bot.git
 cd mendotran-whatsapp-bot
 ```
 
 ### 3. Instalar paquetes NPM
 
-```bash
-npm i
+```shell
+npm install
 ```
 
 ### 4. Compilar el proyecto e iniciar el servidor
 
-```bash
+```shell
 npm run dev
 ```
 > [!NOTE]
-> Puede también usar ```npm build``` para compilar el proyecto y luego ejecutarlo con ```npm start```. 
+> Puede también usar ```npm build``` para compilar el proyecto y luego
+> ejecutarlo con ```npm start```. 
 
-La primera vez que inicie el servidor tendrá que escanear un QR para sincronizar la cuenta de WhatsApp que utilizará el bot. Es recomendable usar un número de teléfono celular específico para este uso, ya que que el bot utiliza la librería [whatsapp-web.js](https://github.com/pedroslopez/whatsapp-web.js) para funcionar y esta NO es soportada oficialmente por Meta. Esto quiere decir que, a pesar de que en mi experiencia no ha sucedido, **la cuenta puede ser baneada si Meta considera que incumple alguna de sus normas**. 
+La primera vez que inicie el servidor tendrá que escanear un QR para sincronizar
+la cuenta de WhatsApp que utilizará el bot. Es recomendable usar un número de
+teléfono celular específico para este uso, ya que que el bot utiliza la librería
+[whatsapp-web.js](https://github.com/pedroslopez/whatsapp-web.js) para funcionar
+y esta NO es soportada oficialmente por Meta. Esto quiere decir que, a pesar de
+que en mi experiencia no ha sucedido, **la cuenta puede ser baneada si Meta
+considera que incumple alguna de sus normas**. 
 
 ## ¿Cómo funciona?
 
@@ -117,7 +139,7 @@ La primera vez que inicie el servidor tendrá que escanear un QR para sincroniza
 
 El bot utiliza una versión local de la base de datos de Mendotran ubicada en **.json/**, en especial hablamos de los archivos **mendotran-buses.json** y **mendotran-stops.json**. Esto es especialmente útil para reducir la cantidad de peticiones que se hacen al servidor de Mendotran. Si por cualquier motivo necesita regenerar este archivo, bastará con iniciar el bot de la siguiente manera:
 
-```bash
+```shell
 npm run refresh
 ```
 
