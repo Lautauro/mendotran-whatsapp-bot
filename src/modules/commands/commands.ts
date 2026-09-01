@@ -284,7 +284,10 @@ export async function commandExecution(message : Message): Promise<void> {
     
     try {
         // Cool-down system
-        if (!checkUserCoolDown(message)) { return; }
+        if (!checkUserCoolDown(message)) {
+            botLogDebug("Comando cancelado");
+            return;
+        }
 
         // Verify that the user has access to the command
         if (!commandObj.options.adminOnly || (message.fromMe && commandObj.options.adminOnly)) {
@@ -330,12 +333,15 @@ export async function commandExecution(message : Message): Promise<void> {
             }
         }
     } catch(error) {
-        if (USERS_EXECUTING_COMMANDS.has(from)) { USERS_EXECUTING_COMMANDS.delete(from); }
         if (error instanceof CommandError) {
             await sendErrorResponse(error.message, message, { ...error.options });
             botLogError(`El comando "${commandObj.alias[0]}" finalizó su ejecución.`);
         } else {
             console.error(error);
+        }
+    } finally {
+        if (USERS_EXECUTING_COMMANDS.has(from)) {
+            USERS_EXECUTING_COMMANDS.delete(from);
         }
     }
     return;
