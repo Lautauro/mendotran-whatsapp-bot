@@ -1,11 +1,10 @@
-import { getTimeString } from "./getTimeString.js";
+import { currentDateToString } from "./timeUtils.js";
 import { logSettings } from "../index.js";
 
 function messageBase(): string {
     if (logSettings.printTimestamp === false) return '';
 
-    const timestamp = getTimeString(Date.now(), true, true, true);
-    return `[${timestamp}]`;
+    return `[${currentDateToString()}]`;
 }
 
 enum LogLevel {

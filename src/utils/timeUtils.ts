@@ -22,3 +22,10 @@ export function getTimeString(unixTime: number, hours?: boolean, minutes?: boole
 
     return string;
 }
+
+export function currentDateToString(): string {
+    const d = new Date();
+    const fechaCompleta = d.toLocaleString('sv-SE', { timeZoneName: undefined });
+    const ms = String(d.getMilliseconds()).padStart(3, '0');
+    return `${fechaCompleta}.${ms}`;
+}
