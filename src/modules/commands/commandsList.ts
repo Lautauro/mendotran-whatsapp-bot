@@ -13,7 +13,7 @@ createCommand(['ping'], {
     }
     })
     .setCallback(async (_, message) => {
-        await sendResponse('Pong!', message, {
+        await sendResponse('¡Pong!', message, {
             reaction: '🏓',
         });
     })
@@ -26,7 +26,7 @@ createCommand(['pong'], {
     }
     })
     .setCallback(async (_, message) => {
-        await sendResponse('Ping!', message, {
+        await sendResponse('¡Ping!', message, {
             reaction: '🏓',
         });
     })
