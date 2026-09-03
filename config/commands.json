@@ -1,7 +1,7 @@
 {
     "adminOnly": false,
-    "commandPrefix": "",
     "clearCommandsHistoryEvery": 1800000,
+    "commandPrefix": "",
     "hotSwappingEnabled": false,
     "hotSwappingTimer": 2000,
     "initialCoolDown": 1500,

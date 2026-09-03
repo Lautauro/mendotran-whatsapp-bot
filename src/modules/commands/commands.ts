@@ -1,10 +1,10 @@
 import { Command, CommandData, CommandResponseOptions, Parameter, ParameterInfo } from "../../ts/interfaces/commands.js";
 import { CommandCallback, ParameterType } from "../../ts/types/commands.js";
 import { Message } from "whatsapp-web.js";
-import { botLogWarn, botLogError, botLogOk, botLogDebug } from "../../utils/botLog.js";
-import { whatsappSettings, commandsPrefix } from "../../index.js";
-import { capitalizedCase } from "../../utils/capitalizedCase.js";
 import { USERS_EXECUTING_COMMANDS, checkUserCoolDown } from "./cooldown.js";
+import { botLogWarn, botLogError, botLogOk, botLogDebug } from "../../utils/botLog.js";
+import { capitalizedCase } from "../../utils/capitalizedCase.js";
+import { commandsPrefix } from "../../index.js";
 import { sendResponse, sendErrorResponse, sendReactionResponse } from "./sendResponses.js";
 
 export class CommandError {
@@ -304,7 +304,7 @@ export async function commandExecution(message : Message): Promise<void> {
             if (!commandObj.parameters) {     
                 await commandObj.callback(commandArgs, message);
                 USERS_EXECUTING_COMMANDS.delete(from);
-                botLogOk(`El comando "${commandObj.alias[0]}" finalizó su ejecución.`);
+                botLogDebug(`El comando "${commandObj.alias[0]}" finalizó su ejecución.`);
                 return;
             } else {
                 // Commands with parameters
@@ -348,17 +348,7 @@ export async function commandExecution(message : Message): Promise<void> {
 }
 
 function commandLog(commandName: string, commandArgs: any[], message: Message): void {
-    let from = 'OCULTO';
-    if (message.fromMe) {
-        from = whatsappSettings.botName;
-    } else if (whatsappSettings.showPhoneNumber) {
-        from = message.from;
-    } else if (whatsappSettings.showUserName) {
-        // @ts-ignore
-        from = message.rawData.notifyName;
-    }
-    
-    botLogDebug(from ,`executing command: ${commandName} ${commandArgs.join(" ")}`);
+    botLogDebug(message.from ,`executing command: ${commandName} ${commandArgs.join(" ")}`);
 }
 
 export function commandExample(command: Command): string | null {

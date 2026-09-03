@@ -1,27 +1,8 @@
 import { MessageTypes, Message } from 'whatsapp-web.js';
 import { botLogNeutral } from '../../utils/botLog';
-import { whatsappSettings } from "../../index.js";
 
-// Functions
-export async function printMessage(message: Message, from: string, edited?: boolean): Promise<void> {
+export async function printMessage(message: Message): Promise<void> {
     let terminalText: string = '';
-
-    // Show contact name if it is booked
-    let userName: string = 'DESCONOCIDO';
-
-    if (message.fromMe === true) {
-        userName = whatsappSettings.botName;
-    } else {
-        if (whatsappSettings.showContactName) {
-            const contact = await message.getContact();
-            userName = (contact.name === undefined) ? contact.pushname : contact.name;
-        } else if (whatsappSettings.showUserName) {
-            // @ts-ignore            
-            userName = message.rawData.notifyName ?? 'INDEFINIDO';
-        } else {
-            userName = 'OCULTO';
-        }
-    }
 
     // Media: Audio, voice message, video, image, etc
     let messageMedia: string = '';
@@ -82,14 +63,10 @@ export async function printMessage(message: Message, from: string, edited?: bool
         if (message.body.length > 0) { messageMedia += ': '; }
     }
 
-    // Setting: Show phone number
-    if (whatsappSettings.showPhoneNumber === true) { terminalText += `${from}`; }
     // User name
-    terminalText += ` <${userName}>: `;
+    terminalText += `${message.phoneNumber} <${message.userName}>: `;
     // Media
     if (messageMedia) { terminalText += messageMedia; }
-    // Edited
-    if (edited) { terminalText += '[✍️ EDITADO ✍️] '; }
 
     botLogNeutral(`${terminalText}${message.body.replaceAll('\n', '\\n')}`);
 }

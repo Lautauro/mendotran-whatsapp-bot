@@ -4,7 +4,6 @@ import { Message, MessageContent, MessageId, MessageSendOptions } from "whatsapp
 import { botLogError, botLogOk } from '../../utils/botLog';
 import { commandsSettings } from "../../index.js";
 import { wwebClient } from "./client.js";
-import { whatsappSettings } from "../../index.js";
 
 const RESPONSE_TYPE: string[] = [];
 RESPONSE_TYPE[CommandResponseType.SEND_MESSAGE] = 'SEND_MESSAGE';
@@ -42,8 +41,7 @@ export async function readResponse(response: CommandResponse, message: Message):
                                   ...response,
                                   type: RESPONSE_TYPE[response.type] ?? response.type,
                                   code: RESPONSE_CODE[response.code] ?? response.code,
-                                }) + `; message.id.remote = ` +
-                                (whatsappSettings.showPhoneNumber === true ? message.id.remote : "OCULTO" );
+                                }) + `; message.id.remote = ${message.id.remote}`;
 
     if (response.code === CommandResponseCode.OK) {
         if (response.data.reaction !== undefined) {

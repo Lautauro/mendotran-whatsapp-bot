@@ -1,6 +1,6 @@
 import { Message } from "whatsapp-web.js";
-import { commandsSettings } from "../../index.js";
 import { botLogDebug, botLogWarn } from "../../utils/botLog";
+import { commandsSettings } from "../../index.js";
 
 export const COOLDOWN_MULTIPLIER = [ 1, 1.3, 1.5, 2.5, 3];
 export const MESSAGES_HISTORY: Map<string, number[]> = new Map();
@@ -21,14 +21,14 @@ setInterval(() => {
         if (now - lastTimestamp > MAX_COOLDOWN) {
             MESSAGES_HISTORY.delete(user);
             clearedCount++;
-            botLogDebug(`MESSAGES_HISTORY: Historial limpiado para ${user}:`, timestamps);
+            botLogDebug(`COOLDOWN_SYSTEM: Historial limpiado para ${user}:`, timestamps);
         }
     }
 
     if (clearedCount > 0) {
-        botLogDebug(`MESSAGES_HISTORY: Limpieza de ${clearedCount} historial/es.`);
+        botLogDebug(`COOLDOWN_SYSTEM: Limpieza de ${clearedCount} historial/es.`);
     } else {
-        botLogDebug('MESSAGES_HISTORY: Nada que limpiar.');
+        botLogDebug('COOLDOWN_SYSTEM: Nada que limpiar.');
     }
 }, commandsSettings.clearCommandsHistoryEvery);
 
@@ -59,9 +59,7 @@ export function checkUserCoolDown(message: Message): boolean {
     const lastTimestamp = userHistory[userHistory.length - 1];
     const elapsed = now - lastTimestamp;
 
-    botLogDebug("now:", now);
-    botLogDebug("cooldown:", cooldown)
-    botLogDebug("elapsed:", elapsed)
+    botLogDebug(`COOLDOWN_SYSTEM: from: ${message.phoneNumber} <${message.userName}>, elapsed: ${elapsed}ms, cooldown: ${cooldown}ms`)
 
     if (elapsed < cooldown) {
         const remaining = cooldown - elapsed;

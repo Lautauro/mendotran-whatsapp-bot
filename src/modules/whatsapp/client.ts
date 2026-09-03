@@ -1,8 +1,8 @@
-import { LocalAuth, Client, MessageTypes, Message } from 'whatsapp-web.js';
 import * as qrcode from 'qrcode-terminal';
+import { LocalAuth, Client, MessageTypes, Message } from 'whatsapp-web.js';
 import { botLog, botLogError, botLogOk, botLogDebug } from '../../utils/botLog.js';
-import { whatsappSettings, commandsSettings, packageInfo } from "../../index.js";
 import { printMessage } from './printMessage.js';
+import { whatsappSettings, commandsSettings, packageInfo } from "../../index.js";
 
 const CHROMIUM_PATH =  process.env.CHROMIUM_PATH ?? (() => {
 // Las plataformas darwin (macOS) y win32 (Windows) no han sido probadas. Es
@@ -74,7 +74,7 @@ let firstBoot: boolean = true;
 wwebClient.on('qr', (qr: string) => {
     console.log("███████████████████████████████████████████████████████████\n");
     qrcode.generate(qr, { small: true });
-    console.log("Escanee el QR para iniciar sesión en WhatsApp Web\n");
+    console.log("Escanee el QR para iniciar sesi�n en WhatsApp Web\n");
 });
 
 wwebClient.on('authenticated', () => {
@@ -82,11 +82,11 @@ wwebClient.on('authenticated', () => {
 });
 
 wwebClient.on('auth_failure', (msg) => {
-    botLogError('Fallo de autenticación.', msg);
+    botLogError('Fallo de autenticaci�n.', msg);
 });
 
 wwebClient.on('disconnected', (reason) => {
-    botLogError('Se ha cerrado la sesión del cliente. Motivo:', reason);
+    botLogError('Se ha cerrado la sesi�n del cliente. Motivo:', reason);
 });
 
 wwebClient.on('loading_screen', (percent: number) => {
@@ -120,9 +120,8 @@ wwebClient.on('loading_screen', (percent: number) => {
 });
 
 wwebClient.on('ready', () => {
-    if (clientStarted === false) {
-        clientStarted = true;
-    } else { return; }
+    if (clientStarted === true) return;
+    clientStarted = true;
 
     botLog('El cliente ha iniciado.');
 
@@ -152,40 +151,40 @@ wwebClient.on('ready', () => {
         }, commandsSettings.hotSwappingTimer);
     }
 
-    // Show edited messages in the terminal
-    if (whatsappSettings.showMessagesInTheTerminal) {
-        wwebClient.on('message_edit', async (message: Message) => {
-            // Ignore previous messages
-            if (message.timestamp * 1000 < startTime) { return; }
-            const from: string = message.fromMe ? message.to : message.from;
-            printMessage(message, from, true);
-        });
-    }
-
     wwebClient.on('message_create', async (message: Message) => {
         // Ignore status messages and previous messages
-        if (message.isStatus || (message.timestamp * 1000 < startTime)) { return; }
+        if (message.isStatus || (message.timestamp * 1000 < startTime)) return;
 
-        // Setting: Ignore "media" messages
-        if (whatsappSettings.ignoreNonTextMessages === true && message.type !== MessageTypes.TEXT) { return; }
-
-        if (message.type === MessageTypes.E2E_NOTIFICATION || message.type === MessageTypes.NOTIFICATION_TEMPLATE ||
-            message.type === MessageTypes.NOTIFICATION || message.type === MessageTypes.GROUP_NOTIFICATION ||
-            message.type === MessageTypes.UNKNOWN) { return; }
+        // Ignorar mensajes que no sean texto puro
+        if (message.type !== MessageTypes.TEXT) return;
 
         const from: string = message.fromMe ? message.to : message.from;
+        // Definir el nombre que se mostrar� en pantalla
+        const userName: string = (() => {
+            if (message.fromMe === true) {
+                return whatsappSettings.botName;
+            } else {
+                // @ts-ignore
+                return message.rawData.notifyName ?? 'INDEFINIDO';
+            }
+            return 'DESCONOCIDO';
+        })();
+        message.userName = userName;
+        message.phoneNumber = from;
 
         // Setting: Show messages in the terminal
-        if (whatsappSettings.showMessagesInTheTerminal) { printMessage(message, from); }
+        if (whatsappSettings.showMessagesInTheTerminal) printMessage(message);
 
         /* Commands */
         
-        if (commandExecution === undefined) { return; }
+        if (commandExecution === undefined) return;
         
         // Setting: Ignore commands not coming from admin
-        if (commandsSettings.adminOnly && !message.fromMe) { return; }
+        if (commandsSettings.adminOnly && !message.fromMe) return;
 
-        if (message.body.indexOf(commandsSettings.commandPrefix) === 0 && typeof message.body === 'string' && message.type === MessageTypes.TEXT) {
+        if (message.body.indexOf(commandsSettings.commandPrefix) === 0
+            && typeof message.body === 'string'
+            && message.type === MessageTypes.TEXT) {
             commandExecution(message);
         }
     });
