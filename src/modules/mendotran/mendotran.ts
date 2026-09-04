@@ -286,6 +286,18 @@ export async function getMetroArrivals(stopName: string): Promise<string> {
 }
 
 /**
+ * Elimina tildes, espacios innecesarios y mayúsculas.
+ * @param {string} text
+ * @returns {string}
+ */
+function normalizeText(text: string): string {
+    return text.normalize('NFD')
+               .replace(/\p{Diacritic}/gu, '')
+               .trim()
+               .toLocaleLowerCase('es');
+}
+
+/**
  * Busca información de una estación de metro-tranvía en la base de datos. Esta función
  * iterará sobre cada posible nombre de estación ya que hay paradas con hasta 2 formas
  * de ser llamadas. Por ejemplo: "Pedro Molina / UTN".
@@ -297,29 +309,23 @@ async function searchMetroStop(stopName: string): Promise<MetroStopInfo> {
         throw new CommandError('No se ha podido cargar la base de datos de Mendotran.');
     }
 
-    // Ignorar tildes
-    stopName = stopName.replaceAll(/á/gi, 'a')
-                       .replaceAll(/é/gi, 'e')
-                       .replaceAll(/í/gi, 'i')
-                       .replaceAll(/ó/gi, 'o')
-                       .replaceAll(/ú/gi, 'u');
+    stopName = normalizeText(stopName)
 
-    // Buscar estación
-    for (const estacion of MENDOTRAN_METRO_DATABASE) {
-        if (estacion.name) {
-            if (Array.isArray(estacion.name)) {
-                if (estacion.name.some((stationName) => stationName.search(new RegExp(stopName, 'i')) >= 0)) {
-                    return estacion;
-                }
-            } else {
-                if (estacion.name.search(new RegExp(stopName, 'i')) >= 0) {
-                    return estacion;
-                }
-            }
-        }
+    const station = MENDOTRAN_METRO_DATABASE.find((station) => {
+        const names : string[] = Array.isArray(station.name)
+            ? station.name
+            : [station.name];
+
+        return names.some((n) => {
+            return normalizeText(n).includes(stopName);
+        });
+    });
+
+    if (!station) {
+        throw new CommandError(`No se ha encontrado la estación *"${stopName}"*.`);
     }
 
-    throw new CommandError(`No se ha encontrado la estación *"${stopName}"*.`);
+    return station;
 }
 
 function handleErrors(error: Error | CommandError): string | CommandError {
