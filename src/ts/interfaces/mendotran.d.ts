@@ -23,11 +23,15 @@ export interface MendotranBusesData {
     [busNumber: string]: BusData;
 }
 
+export interface MetroPlatform {
+    direction: MetroDirection;
+    stop_id: string;
+    lines: string[];
+}
+
 export interface MetroStopInfo {
     name: string | string[];
-    direction: MetroDirection[];
-    "101": string;
-    "100": string;
+    platforms: MetroPlatform[];
 }
 
 export interface Service {

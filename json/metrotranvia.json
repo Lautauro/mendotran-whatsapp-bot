@@ -1,1 +1,610 @@
-[{"name": "Avellaneda","direction": ["Este", "Oeste"],"100": "M14345","101": "M14346"},{"name": "Burgos","direction": ["Este", "Oeste"],"100": "M14361","101": "M14362"},{"name": "Roca","direction": ["Este", "Oeste"],"100": "M14359","101": "M14360"},{"name": "Patricias Mendocinas","direction": ["Este", "Oeste"],"100": "M14357","101": "M14358"},{"name": "Godoy","direction": ["Este", "Oeste"],"100": "M14355","101": "M14356"},{"name": "Rubilar","direction": ["Este", "Oeste"],"100": "M14353","101": "M14354"},{"name": ["Lugones", "Coto"],"direction": ["Este", "Oeste"],"100": "M14351","101": "M14352"},{"name": "Moldes","direction": ["Este", "Oeste"],"100": "M14349","101": "M14350"},{"name": "Suipacha","direction": ["Este", "Oeste"],"100": "M14347","101": "M14348"},{"name": "Mendoza","direction": ["Este", "Oeste"],"100": "M14364","101": "M14365"},{"name": "Belgrano","direction": ["Este", "Oeste"],"100": "M7005","101": "M1280"},{"name": ["Pedro Molina", "UTN"],"direction": ["Este", "Oeste"],"100": "M4734","101": "M7702"},{"name": "25 de Mayo","direction": ["Este", "Oeste"],"100": "M4231","101": "M4792"},{"name": "Pellegrini","direction": ["Este", "Oeste"],"100": "M4773","101": "M4227"},{"name": "San Martin","direction": ["Norte", "Sur"],"100": "M9434","101": "M7001"},{"name": ["Godoy Cruz", "Mitre"],"direction": ["Norte", "Sur"],"100": "M4784","101": "M4392"},{"name": "Progreso","direction": ["Norte", "Sur"],"100": "M4807","101": "M9852"},{"name": "Independencia","direction": ["Norte", "Sur"],"100": "M4786","101": "M4731"},{"name": "Parque TIC","direction": ["Norte", "Sur"],"100": "M16115","101": "M16116"},{"name": "9 de Julio","direction": ["Norte", "Sur"],"100": "M4823","101": "M4737"},{"name": "Luzuriaga","direction": ["Norte", "Sur"],"100": "M9435","101": "M4788"},{"name": "Piedra Buena","direction": ["Norte", "Sur"],"100": "M4815","101": "M4782"},{"name": "Alta Italia","direction": ["Norte", "Sur"],"100": "M9436","101": "M4728"},{"name": "Maza","direction": ["Norte", "Sur"],"100": "M9941","101": "M4726"},{"name": "Gutierrez","direction": ["Norte","Sur"],"100": "M4229","101": "M4772"}]
+[
+  {
+    "name": "Avellaneda",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M14345",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M14346",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Burgos",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M14361",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M14362",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Roca",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M14359",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M14360",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Patricias Mendocinas",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M14357",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M14358",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Godoy",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M14355",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M14356",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Rubilar",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M14353",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M14354",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": [
+      "Lugones",
+      "Coto"
+    ],
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M14351",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M14352",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Moldes",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M14349",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M14350",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Suipacha",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M14347",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M14348",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mendoza",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M14364",
+        "lines": [
+          "100",
+          "102"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M14365",
+        "lines": [
+          "101",
+          "103"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Belgrano",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M7005",
+        "lines": [
+          "100",
+          "102"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M1280",
+        "lines": [
+          "101",
+          "103"
+        ]
+      }
+    ]
+  },
+  {
+    "name": [
+      "Pedro Molina",
+      "UTN"
+    ],
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M4734",
+        "lines": [
+          "100",
+          "102"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M7702",
+        "lines": [
+          "101",
+          "103"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "25 de Mayo",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M4231",
+        "lines": [
+          "100",
+          "102"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M4792",
+        "lines": [
+          "101",
+          "103"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pellegrini",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M4773",
+        "lines": [
+          "100",
+          "102"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M4227",
+        "lines": [
+          "101",
+          "103"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "San Martin",
+    "platforms": [
+      {
+        "direction": "Norte",
+        "stop_id": "M9434",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Sur",
+        "stop_id": "M7001",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": [
+      "Godoy Cruz",
+      "Mitre"
+    ],
+    "platforms": [
+      {
+        "direction": "Norte",
+        "stop_id": "M4784",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Sur",
+        "stop_id": "M4392",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Progreso",
+    "platforms": [
+      {
+        "direction": "Norte",
+        "stop_id": "M4807",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Sur",
+        "stop_id": "M9852",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Independencia",
+    "platforms": [
+      {
+        "direction": "Norte",
+        "stop_id": "M4786",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Sur",
+        "stop_id": "M4731",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Parque TIC",
+    "platforms": [
+      {
+        "direction": "Norte",
+        "stop_id": "M16115",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Sur",
+        "stop_id": "M16116",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "9 de Julio",
+    "platforms": [
+      {
+        "direction": "Norte",
+        "stop_id": "M4823",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Sur",
+        "stop_id": "M4737",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Luzuriaga",
+    "platforms": [
+      {
+        "direction": "Norte",
+        "stop_id": "M9435",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Sur",
+        "stop_id": "M4788",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Piedra Buena",
+    "platforms": [
+      {
+        "direction": "Norte",
+        "stop_id": "M4815",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Sur",
+        "stop_id": "M4782",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Alta Italia",
+    "platforms": [
+      {
+        "direction": "Norte",
+        "stop_id": "M9436",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Sur",
+        "stop_id": "M4728",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Maza",
+    "platforms": [
+      {
+        "direction": "Norte",
+        "stop_id": "M9941",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Sur",
+        "stop_id": "M4726",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Gutierrez",
+    "platforms": [
+      {
+        "direction": "Norte",
+        "stop_id": "M4229",
+        "lines": [
+          "100"
+        ]
+      },
+      {
+        "direction": "Sur",
+        "stop_id": "M4772",
+        "lines": [
+          "101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Chacabuco",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M20406",
+        "lines": [
+          "102"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M20405",
+        "lines": [
+          "103"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Rivadavia",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M20408",
+        "lines": [
+          "102"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M20407",
+        "lines": [
+          "103"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "San Vicente",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M20410",
+        "lines": [
+          "102"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M20409",
+        "lines": [
+          "103"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "San Martin Sur",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M20412",
+        "lines": [
+          "102"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M20411",
+        "lines": [
+          "103"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Trapiche",
+    "platforms": [
+      {
+        "direction": "Este",
+        "stop_id": "M20414",
+        "lines": [
+          "102"
+        ]
+      },
+      {
+        "direction": "Oeste",
+        "stop_id": "M20413",
+        "lines": [
+          "103"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Estacion Benegas",
+    "platforms": [
+      {
+        "direction": "Norte",
+        "stop_id": "M20415",
+        "lines": [
+          "102"
+        ]
+      },
+      {
+        "direction": "Sur",
+        "stop_id": "M20416",
+        "lines": [
+          "103"
+        ]
+      }
+    ]
+  }
+]

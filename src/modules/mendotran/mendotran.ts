@@ -54,9 +54,8 @@ function sortByArrivalTime(arrivals: Arrival[]): Arrival[] {
 }
 
 /**
- * La función recibe el objeto con la información de los arribos
- * y formatea las mismas en una cadena de texto que luego será
- * enviada al usuario.
+ * La función recibe el objeto con la información de los arribos y formatea las
+ * mismas en una cadena de texto que luego será enviada al usuario.
  * @param {ArrivalsResponse} arrivalsResponse - Respuesta recibida por una solicitud al servidor de mendotran.
  * @param {number} limit - Límite de micros que se imprimirán. Por defecto 10.
  * @returns {string} Cadena de texto con los horarios ordenados por proximidad.
@@ -246,6 +245,27 @@ export async function getStopArrivals(stopNumber: string, bus?: string): Promise
 }
 
 /**
+ * Limitar por línea de transporte la cantidad de arribos de la lista.
+ * @param {Arrival[]} arrivals - Lista de arribos.
+ * @param {number} limit - Número máximo de colectivos por línea.
+ */
+function limitArrivalsPerBus(arrivals: Arrival[], limit = 2): Arrival[] {
+    const count = new Map<number, number>();
+
+    return arrivals.filter((arrival) => {
+        const current = count.get(arrival.service_id) ?? 0;
+
+        if (current >= limit) {
+            return false;
+        }
+
+        count.set(arrival.service_id, current + 1);
+        return true;
+    });
+}
+
+/*
+ *
  * Buscar los horarios de una estación de metro.
  * @param {string} stopName - Nombre de la estación.
  * @returns {Promise<string>} Cadena de texto con los horarios del metro-tranvía.
@@ -253,31 +273,33 @@ export async function getStopArrivals(stopNumber: string, bus?: string): Promise
 export async function getMetroArrivals(stopName: string): Promise<string> {
     return await searchMetroStop(stopName)
         .then(async (stop: MetroStopInfo) => {
-            const metro100Arrivals = await fetchStopArrivals(MENDOTRAN_STOPS_DATABASE[stop["100"]].stop_id);
-            const metro101Arrivals = await fetchStopArrivals(MENDOTRAN_STOPS_DATABASE[stop["101"]].stop_id);
+            const platforms = stop.platforms;
+            const fetchedStops: string[] = [];
+            let found: boolean = false;
+            let text = `🚦 *Estación ${Array.isArray(stop.name) ? stop.name.join(' / ') : stop.name}* 🚦\n\n`;
+            let i = -1; 
+            for (let p of platforms) {
+                i++;
+                if (fetchedStops.includes(p.stop_id)) { continue; }
+                const arrivalsQuery = await fetchStopArrivals(MENDOTRAN_STOPS_DATABASE[p.stop_id].stop_id);
+                arrivalsQuery.arrivals = sortByArrivalTime(arrivalsQuery.arrivals);
+                arrivalsQuery.arrivals = limitArrivalsPerBus(arrivalsQuery.arrivals, 2);
+                
+                if (arrivalsQuery.arrivals.length > 0) {
+                    text += arrivalsToString(arrivalsQuery) + '\n\n';
+                    found = true;
+                } else {
+                    text += `🚋 *Sin arribos para el andén ${p.direction}* 🏃‍♀️`;
+                }
 
-            metro100Arrivals.arrivals = sortByArrivalTime(metro100Arrivals.arrivals);
-            metro101Arrivals.arrivals = sortByArrivalTime(metro101Arrivals.arrivals);
+                fetchedStops.push(p.stop_id);
+            }
 
-            // Limitar número de arribos que se muestran.
-            const arrivalsLimit = 3;
-            const metro100Restantes = metro100Arrivals.arrivals.length - arrivalsLimit;
-            const metro101Restantes = metro101Arrivals.arrivals.length - arrivalsLimit;
-
-            metro100Arrivals.arrivals.splice(arrivalsLimit);
-            metro101Arrivals.arrivals.splice(arrivalsLimit);
-
-            if (metro100Arrivals.arrivals.length > 0 || metro101Arrivals.arrivals.length > 0) {
-                let text = `🚦 *Estación ${Array.isArray(stop.name) ? stop.name.join(' / ') : stop.name}* 🚦\n\n`
-                        + (metro100Arrivals.arrivals.length > 0 ? arrivalsToString(metro100Arrivals) : `🚋 *Sin arribos para el andén ${stop.direction[0]}* 🏃‍♀️`)
-                        + (metro100Restantes > 0 ? `\n\n> 🚏 *${metro100Restantes} más en camino*` : '')
-                        + '\n\n'
-                        + (metro101Arrivals.arrivals.length > 0 ? arrivalsToString(metro101Arrivals) : `🚋 *Sin arribos para el andén ${stop.direction[1]}* 🏃‍♀️`)
-                        + (metro101Restantes > 0 ? `\n\n> 🚏 *${metro101Restantes} más en camino*` : '')
-                        + `\n\n📍 *${MENDOTRAN_STOPS_DATABASE[stop["100"]].location}* 📍`;
+            if (found) {
+                text += `📍 *${MENDOTRAN_STOPS_DATABASE[platforms[0].stop_id].location}* 📍`
                 return text;
             } else {
-                return `🚋 Sin arribos para la estación 🏃‍♀️`;
+                return `🚋 *Sin arribos para la estación* 🏃‍♀️`;
             }
         })
         .catch((error) => {
@@ -298,9 +320,9 @@ function normalizeText(text: string): string {
 }
 
 /**
- * Busca información de una estación de metro-tranvía en la base de datos. Esta función
- * iterará sobre cada posible nombre de estación ya que hay paradas con hasta 2 formas
- * de ser llamadas. Por ejemplo: "Pedro Molina / UTN".
+ * Busca por nombre una estación del metro-tranvía y devuelve información de la
+ * misma. Esta función itera sobre cada posible nombre o alias de la estación.
+ * Por ejemplo: "Pedro Molina / UTN".
  * @param {string} stopName - Nombre de la estación.
  * @returns {Promise<MetroStopInfo>}
  */
