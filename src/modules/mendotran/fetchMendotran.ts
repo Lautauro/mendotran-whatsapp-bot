@@ -3,13 +3,13 @@ import { botLogError } from "../../utils/botLog.js";
 
 const API: string = "https://owa.visionblo.com/api/mendoza/"
 const token: string = "OQkGfHEQqWRO9zXRQgJb";
-const xss: string = "86adb365fced6934d3ff6bec";
+const xss: string = "a19f266f3247519817c69046";
 
 async function fetchMendotran(path: string, body: object): Promise<any> {
     const headers = {
-        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0",
         "Accept": "*/*",
-        "Accept-Language": "es-AR,es;q=0.8,en-US;q=0.5,en;q=0.3",
+        "Accept-Language": "es-AR,es",
         "Content-Type": "application/json",
         "Origin": "https://owa.visionblo.com",
         "Referer": "https://owa.visionblo.com/web/mendoza/",
